@@ -1,6 +1,14 @@
 
 import { QuadraticCoefficients, LinearSystemCoefficients, SolverResult, Point } from '../types';
 
+/**
+ * Resuelve una ecuación cuadrática de la forma ax² + bx + c = 0.
+ * Calcula el discriminante, las raíces (si existen) y el vértice de la parábola.
+ * Genera una lista de pasos explicativos con formato LaTeX para mostrar el proceso.
+ * 
+ * @param {QuadraticCoefficients} coeffs - Objeto con los coeficientes a, b y c de la ecuación.
+ * @returns {SolverResult} Un objeto que contiene los pasos de resolución, las raíces, el vértice y la intersección en Y.
+ */
 export function solveQuadratic(coeffs: QuadraticCoefficients): SolverResult {
   const { a, b, c } = coeffs;
   const steps = [];
@@ -89,11 +97,18 @@ export function solveQuadratic(coeffs: QuadraticCoefficients): SolverResult {
   };
 }
 
+/**
+ * Resuelve un sistema de ecuaciones lineales 2x2 utilizando la regla de Cramer (determinantes).
+ * Genera una lista de pasos explicativos con formato LaTeX para mostrar el proceso.
+ * 
+ * @param {LinearSystemCoefficients} coeffs - Objeto con los coeficientes del sistema (a1, b1, c1, a2, b2, c2).
+ * @returns {SolverResult} Un objeto que contiene los pasos de resolución y el punto de intersección (si existe).
+ */
 export function solveLinearSystem(coeffs: LinearSystemCoefficients): SolverResult {
   const { a1, b1, c1, a2, b2, c2 } = coeffs;
   const steps = [];
 
-  // Determinant of the system
+  // Determinante principal del sistema
   const D = a1 * b2 - a2 * b1;
 
   steps.push({
@@ -132,6 +147,6 @@ export function solveLinearSystem(coeffs: LinearSystemCoefficients): SolverResul
     steps,
     roots: [],
     intersection: { x, y, label: 'Intersección' },
-    yIntercept: { x: 0, y: 0 } // Not strictly used for systems in the same way
+    yIntercept: { x: 0, y: 0 } // No se usa estrictamente para sistemas de la misma manera
   };
 }
